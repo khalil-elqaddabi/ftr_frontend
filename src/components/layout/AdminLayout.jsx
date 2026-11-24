@@ -2,9 +2,9 @@
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 
-function AdminLayout({ user, activeView, onNavigate, children }) {
+function AdminLayout({ user, activeView, onNavigate, onLogout, children }) {
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-slate-50 md:flex-row">
       <Sidebar
         role={user.role}
         activeView={activeView}
@@ -12,9 +12,9 @@ function AdminLayout({ user, activeView, onNavigate, children }) {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header title="Admin Dashboard" user={user} />
+        <Header title="Admin Dashboard" user={user} onLogout={onLogout} />
 
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           {children}
         </main>
       </div>
