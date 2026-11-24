@@ -29,8 +29,8 @@ function LoginPage({ onLogin, loading, error, onShowRegister }) {
             </h2>
 
             <p className="mt-5 max-w-md text-slate-300">
-              Real-time visibility. Smarter insights.
-              Maximum uptime for your fleet.
+              Real-time visibility. Smarter insights. Maximum uptime for your
+              fleet.
             </p>
           </div>
         </div>
@@ -52,16 +52,16 @@ function LoginPage({ onLogin, loading, error, onShowRegister }) {
         </div>
 
         <div className="absolute inset-0">
-  <img
-    src={truckBackground}
-    alt="Fleet truck in a futuristic city"
-    className="h-full w-full object-cover object-center opacity-60"
-  />
+          <img
+            src={truckBackground}
+            alt="Fleet truck in a futuristic city"
+            className="h-full w-full object-cover object-center opacity-60"
+          />
 
-  <div className="absolute inset-0 bg-gradient-to-r from-[#080D20]/80 via-[#080D20]/40 to-[#080D20]/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080D20]/80 via-[#080D20]/40 to-[#080D20]/70" />
 
-  <div className="absolute inset-0 bg-gradient-to-t from-[#080D20] via-transparent to-[#080D20]/40" />
-</div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080D20] via-transparent to-[#080D20]/40" />
+        </div>
       </section>
 
       {/* Right Section */}
@@ -76,7 +76,10 @@ function LoginPage({ onLogin, loading, error, onShowRegister }) {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm text-slate-300">
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm text-slate-300"
+              >
                 Work Email
               </label>
               <input
@@ -91,7 +94,10 @@ function LoginPage({ onLogin, loading, error, onShowRegister }) {
             </div>
 
             <div>
-              <label htmlFor="password" className="mb-2 block text-sm text-slate-300">
+              <label
+                htmlFor="password"
+                className="mb-2 block text-sm text-slate-300"
+              >
                 Password
               </label>
               <input
@@ -114,7 +120,7 @@ function LoginPage({ onLogin, loading, error, onShowRegister }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>
@@ -131,7 +137,7 @@ function LoginPage({ onLogin, loading, error, onShowRegister }) {
             <button
               type="button"
               onClick={onShowRegister}
-              className="font-semibold text-blue-400 transition hover:text-blue-300"
+              className="font-semibold text-blue-400 transition hover:text-blue-300 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400"
             >
               Sign Up
             </button>

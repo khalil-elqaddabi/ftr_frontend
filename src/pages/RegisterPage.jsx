@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import truckBackground from "../assets/cam.png";
 
@@ -26,10 +25,8 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
 
   return (
     <main className="min-h-screen bg-[#080D20] text-white flex flex-col lg:flex-row">
-
       {/* Left Section */}
       <section className="relative flex flex-col justify-between overflow-hidden bg-[#080D20] p-8 lg:w-1/2 lg:p-12">
-
         <div className="absolute inset-0">
           <img
             src={truckBackground}
@@ -82,7 +79,6 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
       {/* Right Section */}
       <section className="flex flex-1 items-center justify-center px-6 py-12">
         <div className="w-full max-w-md rounded-2xl border border-slate-700/50 bg-[#12182B] p-8 shadow-2xl shadow-black/30">
-
           <div className="mb-7">
             <h2 className="text-3xl font-bold">Create account</h2>
 
@@ -92,9 +88,11 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-
             <div>
-              <label htmlFor="firstName" className="mb-2 block text-sm text-slate-300">
+              <label
+                htmlFor="firstName"
+                className="mb-2 block text-sm text-slate-300"
+              >
                 First Name
               </label>
 
@@ -111,7 +109,10 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
             </div>
 
             <div>
-              <label htmlFor="lastName" className="mb-2 block text-sm text-slate-300">
+              <label
+                htmlFor="lastName"
+                className="mb-2 block text-sm text-slate-300"
+              >
                 Last Name
               </label>
 
@@ -128,7 +129,10 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
             </div>
 
             <div>
-              <label htmlFor="registerEmail" className="mb-2 block text-sm text-slate-300">
+              <label
+                htmlFor="registerEmail"
+                className="mb-2 block text-sm text-slate-300"
+              >
                 Work Email
               </label>
 
@@ -145,7 +149,10 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
             </div>
 
             <div>
-              <label htmlFor="registerPassword" className="mb-2 block text-sm text-slate-300">
+              <label
+                htmlFor="registerPassword"
+                className="mb-2 block text-sm text-slate-300"
+              >
                 Password
               </label>
 
@@ -170,11 +177,10 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "Creating account..." : "Create Account"}
             </button>
-
           </form>
 
           <div className="my-6 flex items-center gap-3">
@@ -188,7 +194,7 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
             <button
               type="button"
               onClick={onShowLogin}
-              className="font-semibold text-blue-400 transition hover:text-blue-300"
+              className="font-semibold text-blue-400 transition hover:text-blue-300 focus:outline-2 focus:outline-offset-2 focus:outline-blue-400"
             >
               Sign In
             </button>
@@ -196,11 +202,8 @@ function RegisterPage({ onRegister, loading, error, onShowLogin }) {
 
           <div className="mt-7 border-t border-slate-700/50 pt-5 text-center text-xs text-slate-500">
             Your data is secure and encrypted.
-            <p className="mt-2">
-              © 2026 FleetTrackPRO. All rights reserved.
-            </p>
+            <p className="mt-2">© 2026 FleetTrackPRO. All rights reserved.</p>
           </div>
-
         </div>
       </section>
     </main>
