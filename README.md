@@ -1,6 +1,6 @@
 # FleetTrackPRO — React frontend (Sprint 3)
 
-React/Vite interface for the FleetTrackPRO Express API. The application uses one URL (`/`) and keeps the signed-in session in React state. The access token expires after 15 minutes and refresh token after 30 days; the UI does not persist or automatically refresh them, so a 401 returns the user to sign-in. Only `useState` is used; navigation uses conditional rendering.
+React/Vite interface for the FleetTrackPRO Express API. The signed-in session remains in React state. The access token expires after 15 minutes and refresh token after 30 days; the UI does not persist or automatically refresh them, so a 401 returns the user to sign-in. React Router v6 handles page URLs; `useState` owns forms and local UI state, and `useEffect` loads URL-backed lists and details.
 
 ## Run locally
 
@@ -43,6 +43,14 @@ Base URL: `http://localhost:5000` by default. The backend CORS configuration all
 | GET | `/api/trajets` | Admin dashboard active-trip count | `{ trajets: [...] }` |
 | GET | `/api/maintenances` | Admin dashboard open-maintenance count | `{ maintenances: [...] }` |
 | GET | `/api/trajets/mes-trajets` | Chauffeur's own trip list | `{ trajets: [...] }` |
+| GET | `/api/remorques` | Admin remorque list | `{ remorques: [...] }` |
+| GET | `/api/remorques/:id` | Remorque detail | `{ remorque: ... }` |
+| POST | `/api/remorques` | Create remorque | `{ remorque }`; required `registrationNumber`, `type` |
+| PUT | `/api/remorques/:id` | Edit/archive remorque | `{ remorque }`; archive uses `{ isArchived: true }` |
+| GET | `/api/trajets/:id` | Trip detail (Chauffeur ownership checked) | `{ trajet: ... }` |
+| POST | `/api/trajets` | Admin create trip and initial assignment | `{ trajet }`; see required fields below |
+| PUT | `/api/trajets/:id` | Admin trip edit/reassignment | `{ trajet }`; status cannot be changed here |
+| PATCH | `/api/trajets/:id/status` | Chauffeur status transition (Admin also accepted by service) | `{ trajet }`; `{ status }` |
 
 ### Error response behavior from backend code inspection
 
@@ -120,8 +128,51 @@ The frontend has no automated test script. Record these commands separately from
 
 | Command | Result |
 |---|---|
-| `npm run lint` (frontend) | Passed during final audit |
-| `npm run build` (frontend) | Passed during final audit |
+| `npm run lint` (frontend) | Passed after Extension implementation |
+| `npm run build` (frontend) | Blocked: `react-router-dom` is declared but could not be installed because this environment cannot resolve `registry.npmjs.org`; Vite cannot resolve the import |
 | `npm test -- --runInBand` (backend) | Passed: 1 suite, 11 tests (mileage/fuel service) |
 
-These automated checks do not verify browser login flows, authorization, mobile behavior, or mutation handling.
+These automated checks do not verify browser login flows, authorization, mobile behavior, or mutation handling. The Router dependency must be installed (`npm install`) in a network-enabled environment before the production build can pass.
+
+## Extension Part 01
+
+### Frontend routes
+
+| URL | Access | Page |
+|---|---|---|
+| `/login` | Public | Login and in-place registration form |
+| `/` | All | Redirect to login or role home |
+| `/admin` | Admin | Dashboard |
+| `/admin/utilisateurs` | Admin | Existing user management |
+| `/admin/camions` | Admin | Existing truck management |
+| `/admin/remorques` | Admin | Remorque list |
+| `/admin/remorques/nouveau` | Admin | Create remorque |
+| `/admin/remorques/:id` | Admin | Remorque detail, edit and archive |
+| `/admin/trajets` | Admin | Trip list |
+| `/admin/trajets/nouveau` | Admin | Create and initially assign trip |
+| `/admin/trajets/:id` | Admin | Trip detail and resource reassignment |
+| `/chauffeur` | Chauffeur | Driver dashboard |
+| `/chauffeur/trajets` | Chauffeur | Own trips |
+| `/chauffeur/trajets/:id` | Chauffeur | Owned trip detail and allowed status advance |
+| `/403` | Authenticated | Access denied |
+| Any other URL | All | 404 |
+
+`BrowserRouter` keeps the in-memory session. Protected routes return unauthenticated users to `/login` with the requested internal location in router state; successful login returns to that location only when it belongs to the confirmed role, otherwise it returns to that role's home. Tokens are sent only in the `Authorization` header. There is no server logout endpoint.
+
+### Remorques contract
+
+Remorque fields are `registrationNumber` and `type` (required on create), `status` (`available`, `maintenance`, or `active`; defaults to `available`), `currentMileage` (defaults to `0`), and `isArchived` (defaults to `false`). Admin list/detail/create/update use `/api/remorques` and `/api/remorques/:id`. Archive is implemented as `PUT` with `{ "isArchived": true }`; `DELETE` is permanent and is not used for archive. List/detail/create/edit/archive requests use real API data. A 404 detail is rendered as Introuvable.
+
+### Trips contract and availability limitation
+
+`POST /api/trajets` requires `chauffeurId`, `camionId`, `remorqueId`, `departureSite`, `arrivalSite`, `merchandise`, `plannedStartDate`, and `plannedEndDate`. `GET /api/trajets`, `GET /api/trajets/:id`, and `PUT /api/trajets/:id` provide Admin list, detail, and update/reassignment. Assignment is part of create/update; there is no separate assignment route. `GET /api/trajets/mes-trajets` derives the driver from the authenticated JWT. Chauffeur detail uses `GET /api/trajets/:id`; ownership is checked by the backend. `PATCH /api/trajets/:id/status` accepts `à faire`, `en cours`, `terminé`; Chauffeur transitions are forward only.
+
+There is no standalone availability endpoint. The resource selectors load real Admin-visible Chauffeurs, trucks and remorques and filter out inactive Chauffeurs, archived resources and resources explicitly marked in maintenance. This is only a candidate list, not an availability assertion: overlap, maintenance-rule, worn-tire, and other backend rules are finally checked on create/update. A 409 displays the backend `message` and leaves entered form values intact. Error responses use `{ success: false, message }`; the shared backend handler does not return structured `details`.
+
+### Extension component map
+
+`App` / `RoutedApp` → route guards → `AdminLayout` or `DriverLayout` (`Outlet`) → dashboard, existing Users/Camions pages, remorque pages and trip pages. `fleetService.js` contains the new remorque/trip adapters and uses the existing `apiRequest` helper. Lists and details load in effects with abort/stale-response protection. Mutations are event driven and only update visible success state after a positive API response.
+
+### Extension verification
+
+The manual checklist is in [`docs/extension-manual-test-plan.md`](docs/extension-manual-test-plan.md). Source inspection is not runtime evidence. Record actual response status/body, role, and URL after testing against the local backend. Resource availability conflicts, direct-route reloads, 403 ownership, role separation, and responsive browser behavior still require runtime/manual verification. The Vite development server supports SPA routes; a production static host must be configured to serve `index.html` for application paths.
