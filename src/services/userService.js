@@ -1,11 +1,11 @@
 import { apiRequest } from "../api/api";
 
-export function getChauffeursCount(token) {
-  return apiRequest("/api/users/chauffeurs/count", { token });
+export function getChauffeursCount(token, options = {}) {
+  return apiRequest("/api/users/chauffeurs/count", { token, ...options });
 }
 
-export function getUsers(token) {
-  return apiRequest("/api/users", { token });
+export function getUsers(token, options = {}) {
+  return apiRequest("/api/users", { token, ...options });
 }
 
 export function createChauffeur(user, token) {
