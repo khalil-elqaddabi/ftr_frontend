@@ -1,4 +1,6 @@
-function DriverDashboard({ user, onNavigate }) {
+import { Link } from "react-router-dom";
+
+function DriverDashboard({ user }) {
   return (
     <div className="space-y-8">
       <section>
@@ -18,12 +20,12 @@ function DriverDashboard({ user, onNavigate }) {
               View the trips assigned to your account.
             </p>
           </div>
-          <button
-            onClick={() => onNavigate("trips")}
+          <Link
+            to="/chauffeur/trajets"
             className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 focus:outline-2 focus:outline-blue-600"
           >
             View my trips
-          </button>
+          </Link>
         </div>
       </section>
     </div>
